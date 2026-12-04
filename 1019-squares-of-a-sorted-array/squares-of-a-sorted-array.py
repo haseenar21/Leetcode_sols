@@ -4,15 +4,23 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[int]
         """
-        l = 0
-        r = len(nums) - 1
+        n = len(nums)
+        l=0
+        r=n-1
+        new_nums = [0] * n
+        pos = n-1
 
         while l<r:
-            nums[l] = nums[l]*nums[l]
-            nums[r] = nums[r]*nums[r]
-            l += 1
-            r -= 1
-        if l == r:
-            nums[l] = nums[l]*nums[l]
-        nums.sort()
-        return nums
+            if (abs(nums[r]) > abs(nums[l])):
+                new_nums[pos] = nums[r]*nums[r]
+                r -= 1
+                pos -= 1
+            else:
+                new_nums[pos] = nums[l]*nums[l]
+                l += 1
+                pos -= 1
+        
+        if (l == r):
+            new_nums[pos] = nums[l]*nums[l]
+
+        return new_nums
