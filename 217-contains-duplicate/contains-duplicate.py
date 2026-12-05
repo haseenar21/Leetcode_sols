@@ -1,15 +1,14 @@
 class Solution(object):
     def containsDuplicate(self, nums):
-        freq = {}
+        seen = set()
 
         for x in nums:
-            freq[x] = freq.get(x,0)+1
-
-        for num, value in freq.items():
-            if value > 1:
+            if x in seen:
                 return True
-        return False
+            else:
+                seen.add(x)
 
+        return False
         
 
 
