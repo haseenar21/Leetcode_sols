@@ -5,17 +5,13 @@ class Solution(object):
         :type t: str
         :rtype: bool
         """
-        freq_s = {}
-        for x in s:
-            freq_s[x] = freq_s.get(x,0)+1
-        
-        freq_t = {}
-        for x in t:
-            freq_t[x] = freq_t.get(x,0)+1
-
-        if freq_s == freq_t and len(s) == len(t):
-            return True
-        else:
+        if len(s) != len(t):
             return False
 
-        
+        count = [0]*26
+
+        for i in range(len(s)):
+            count[ord(s[i]) - ord('a')] += 1
+            count[ord(t[i]) - ord('a')] -= 1
+
+        return all(x == 0 for x in count)
