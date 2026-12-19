@@ -13,9 +13,7 @@ class Solution(object):
             if max_profit < current_profit :
                 max_profit = current_profit
         
-        if max_profit > 0:
-            return max_profit
-        else:
-            return 0
+        return max_profit
+
 
 
