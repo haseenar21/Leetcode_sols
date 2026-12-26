@@ -4,13 +4,12 @@ class NumArray(object):
         """
         :type nums: List[int]
         """
-        runningSum = 0
         n = len(nums)
-        self.prefix = []
-        
-        for i in range(0,n):
-            runningSum += nums[i]
-            self.prefix.append(runningSum)
+        self.prefix = [0]*n
+        self.prefix[0] = nums[0]
+
+        for i in range(1,n):
+            self.prefix[i] = self.prefix[i-1]+nums[i]
 
     def sumRange(self, left, right):
         """
